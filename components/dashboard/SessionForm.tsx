@@ -1,5 +1,4 @@
 import { CalendarDays, ImageIcon, MapPin, Type, Users } from "lucide-react";
-import { createSession, updateSession } from "@/actions/sessions";
 import type { CongressSession } from "@/types/session";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 type SessionFormProps = {
   session?: CongressSession;
+  action: (formData: FormData) => Promise<void>;
 };
 
 function toDateTimeLocal(value?: string) {
@@ -27,19 +27,8 @@ function toDateTimeLocal(value?: string) {
   return localDate.toISOString().slice(0, 16);
 }
 
-export function SessionForm({ session }: SessionFormProps) {
+export function SessionForm({ session, action }: SessionFormProps) {
   const isEditing = Boolean(session);
-
-  async function action(formData: FormData) {
-    "use server";
-
-    if (session?.id) {
-      await updateSession(session.id, formData);
-      return;
-    }
-
-    await createSession(formData);
-  }
 
   return (
     <Card className="shadow-none">

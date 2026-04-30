@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
+import { AppBreadcrumb } from "@/components/dashboard/AppBreadcrumb";
 import { Separator } from "@/components/ui/separator";
 
 export default async function DashboardLayout({
@@ -22,8 +23,12 @@ export default async function DashboardLayout({
         </aside>
 
         <main className="flex-1">
-          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <div className="mb-6 lg:hidden">
+          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+            <AppBreadcrumb />
+
+            <Separator />
+
+            <div className="lg:hidden">
               <DashboardNav />
               <Separator className="mt-6" />
             </div>

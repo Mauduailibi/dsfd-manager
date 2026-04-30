@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
-import { DashboardNav } from "@/components/dashboard/DashboardNav";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { DashboardNav } from "@/components/dashboard/DashboardNav";
+import { Separator } from "@/components/ui/separator";
 
 export default async function DashboardLayout({
   children,
@@ -10,14 +11,27 @@ export default async function DashboardLayout({
   const admin = await requireAdmin();
 
   return (
-    <main className="min-h-screen bg-muted/40">
+    <div className="min-h-screen bg-background">
       <DashboardHeader adminName={admin.name} />
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 py-6 md:grid-cols-[220px_1fr]">
-        <DashboardNav />
+      <div className="flex min-h-[calc(100vh-4rem)]">
+        <aside className="hidden w-64 border-r bg-muted/30 lg:block">
+          <div className="sticky top-16 p-4">
+            <DashboardNav />
+          </div>
+        </aside>
 
-        <section>{children}</section>
+        <main className="flex-1">
+          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <div className="mb-6 lg:hidden">
+              <DashboardNav />
+              <Separator className="mt-6" />
+            </div>
+
+            {children}
+          </div>
+        </main>
       </div>
-    </main>
+    </div>
   );
 }
